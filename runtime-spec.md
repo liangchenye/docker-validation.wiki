@@ -15,22 +15,21 @@ Welcome to the docker-validation wiki!
        If any poststart hook fails, then the container MUST be stopped and the lifecycle continues at step 8
 - [ ] The container MUST be destroyed by undoing the steps performed during create phase (step 2)
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/61) The poststop hooks MUST be invoked by the runtime and errors, if any, MAY be logged.
-- [ ] OCI compliant runtimes MUST support the following operations, unless the operation is not supported by the base operating system. Unless otherwise stated, generating an error MUST leave the state of the environment as if the operation were never attempted - modulo any possible trivial ancillary changes such as logging.
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/61) Query State: state <container-id>
-- [ ] This operation MUST generate an error if it is not provided the ID of a container.
+- [ ] dliang This operation MUST generate an error if it is not provided the ID of a container.
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/61) This operation MUST return the state of a container as specified in the State section. In particular, the state MUST be serialized as JSON.
-- [ ] Start: start <container-id> <path-to-bundle>
+- [ ] dliang Start: start <container-id> <path-to-bundle>
       This operation MUST generate an error if it is not provided a path to the bundle and the container ID to associate with the container.
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/61) If the ID provided is not unique across all containers within the scope of the runtime, or is not valid in any other way, the implementation MUST generate an error.
 - [x] Using the data in config.json, that are in the bundle's directory, this operation MUST create a new container.
 This includes creating the relevant namespaces, resource limits, etc and configuring the appropriate capabilities for the container.
 - [x] A new process within the scope of the container MUST be created as specified by the config.json file otherwise an error MUST be generated.
 - [ ] Attempting to start an already running container MUST have no effect on the container and MUST generate an error.	Planed
-- [ ] Stop: stop <container-id>
-        This operation MUST generate an error if it is not provided the container ID.
-        This operation MUST stop and delete a running container.
-        Stopping a container MUST stop all of the processes running within the scope of the container.
-        Deleting a container MUST delete the associated namespaces and resources associated with the container.
+  Stop: stop <container-id>
+- [ ] dliang This operation MUST generate an error if it is not provided the container ID.
+- [ ] This operation MUST stop and delete a running container.
+- [ ] Stopping a container MUST stop all of the processes running within the scope of the container.
+- [ ] Deleting a container MUST delete the associated namespaces and resources associated with the container.
 - [ ] dliang Once a container is deleted, its id MAY be used by subsequent containers.
 - [ ] dliang Attempting to stop a container that is not running MUST have no effect on the container and MUST generate an error.	
 - [ ] Exec: exec <container-id> <path-to-json>
@@ -39,7 +38,7 @@ This includes creating the relevant namespaces, resource limits, etc and configu
 This operation MUST create a new process within the scope of the container.
 - [ ] If the container is not running then this operation MUST have no effect on the container and MUST generate an error.
 Executing this operation multiple times MUST result in a new process each time.	Planed
-- [x] The stopping, or exiting, of these secondary process MUST have no effect on the state of the container.
+- [ ] The stopping, or exiting, of these secondary process MUST have no effect on the state of the container.
 In other words, a container (and its PID 1 process) MUST NOT be stopped due to the exiting of a secondary process.	Planed
 
 ## [Configuration](https://github.com/opencontainers/runtime-spec/blob/master/config.md)
