@@ -1,12 +1,11 @@
 Welcome to the docker-validation wiki!
-## Filesystem bundle 
+## [Filesystem bundle](https://github.com/opencontainers/runtime-spec/blob/master/bundle.md)
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/55) This includes the following artifacts which MUST all reside in the same directory on the local filesystem
 - [x] config.json : This REQUIRED file, which MUST be named config.json.When the bundle is packaged up for distribution, this file MUST be included
 - [ ] When the bundle is packaged up for distribution, this directory MUST be included.
 - [x] This directory MUST be referenced from within the config.json file.
 
-## Runtime and Lifecycle
-- [x] The state of a container MUST include, at least, the following propeties. When serialized in JSON, the format MUST adhere to the following pattern.
+## [Runtime and Lifecycle](https://github.com/opencontainers/runtime-spec/blob/master/runtime.md)
 - [x] The container's runtime environment MUST be created according to the configuration in config.json.
 - [x] Any updates to config.json after container is running MUST not affect the container.
 - [ ] [WIP](https://github.com/opencontainers/ocitools/pull/61) The prestart hooks MUST be invoked by the runtime.
@@ -43,7 +42,7 @@ Executing this operation multiple times MUST result in a new process each time.	
 - [x] The stopping, or exiting, of these secondary process MUST have no effect on the state of the container.
 In other words, a container (and its PID 1 process) MUST NOT be stopped due to the exiting of a secondary process.	Planed
 
-## Configuration
+## [Configuration](https://github.com/opencontainers/runtime-spec/blob/master/config.md)
 - [x] The container's top-level directory MUST contain a configuration file called config.json.
 - [x] ociVersion (string, required) must be in SemVer v2.0.0 format and specifies the version of the OpenContainer specification with which the bundle complies.	Included
 - [x] path (string, required) Specifies the path to the root filesystem for the container, relative to the path where the manifest is. A directory MUST exist at the relative path declared by the field.	Included
@@ -63,7 +62,7 @@ Planed
 - [x] Hooks	args and env are optional.
 - [ ] Hooks	timeout is the number of seconds before aborting the hook.
 
-## Linux-specific Container Configuration 
+## [Linux-specific Container Configuration](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md)
 - [ ] Default File Systems	The following filesystems MUST be made available in each application's filesystem 
 ```
 Path	Type
